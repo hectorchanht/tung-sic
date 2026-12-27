@@ -1,24 +1,27 @@
-## 🎸tung-sic | tung music sharing
-a prototype project for me to share some whatsapp record to the internet and view it as a song playlist
+## 🎸tung-sic | tung 音樂分享
+
+**[繁體中文](README.md) | [English](README.en.md)**
+
+一個原型項目，讓我把部分 WhatsApp 記錄分享到網上，並以歌曲 playlist 形式瀏覽
 
 
-## Packages used
-project bootstrapped with [Next.js](https://nextjs.org/) which is a React Framework
+## 使用的套件
+項目以 [Next.js](https://nextjs.org/) 建立，Next.js 是一個 React Framework
 
-[Chakra UI](https://chakra-ui.com/) as UI component library
+[Chakra UI](https://chakra-ui.com/)：UI component library
 
-[Lodash](https://lodash.com/) as JavaScript utility library
+[Lodash](https://lodash.com/)：JavaScript utility library
 
-[moment](https://momentjs.com/) / [dayjs](https://day.js.org/) as datetime library
+[moment](https://momentjs.com/) / [dayjs](https://day.js.org/)：日期時間 library
 
-[nanoid](https://github.com/ai/nanoid) as unique id generator
+[nanoid](https://github.com/ai/nanoid)：unique id 產生器
 
-deploy on [Vercel](https://vercel.com)
+部署於 [Vercel](https://vercel.com)
 
 
-## How to run
+## 如何執行
 
-First, run the development server:
+首先，啟動開發伺服器：
 
 ```bash
 npm run dev
@@ -26,4 +29,4 @@ npm run dev
 yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+用瀏覽器開啟 [http://localhost:3000](http://localhost:3000) 查看結果。
