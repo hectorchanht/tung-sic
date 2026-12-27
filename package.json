@@ -2,11 +2,15 @@
   "name": "tung-sic",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test": "node --test test/*.test.js"
   },
   "dependencies": {
     "@chakra-ui/icons": "^2.0.2",
