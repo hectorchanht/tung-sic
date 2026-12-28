@@ -18,7 +18,7 @@ const LocaleSwitcher = () => {
       return (
         <Link key={locale} href={{ pathname, query }} as={asPath} locale={locale}>
           <a>
-            <Image width={40} height={40} src={isEn ? '/hk.svg' : '/en.svg'} alt={'locales selector'} />
+            <Image width={40} height={40} src={isEn ? '/hk.svg' : '/en.svg'} alt={'locales selector'} unoptimized />
           </a>
         </Link>
       )

@@ -21,7 +21,7 @@ const Header = () => (
   <Flex as={'header'} h={16} alignItems={'center'} justifyContent={'space-between'} pt={1}>
     <HS>
       <Box as={'a'} href='/'>
-        <Image src={'/logo.png'} width={40} height={40} alt={'logo'} />
+        <Image src={'/logo.png'} width={40} height={40} alt={'logo'} unoptimized />
       </Box>
 
       <NavLink href={'/history'}>

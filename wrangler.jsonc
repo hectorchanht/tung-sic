@@ -1,0 +1,13 @@
+{
+  // tung-sic on Cloudflare Workers static assets: tung-sic.<account>.workers.dev. Build .site first: yarn build:site
+  "name": "tung-sic",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-07-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": ".site",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/"]
+  }
+}

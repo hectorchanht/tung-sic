@@ -16,7 +16,7 @@
 
 [nanoid](https://github.com/ai/nanoid)：unique id 產生器
 
-部署於 [Vercel](https://vercel.com)
+部署：`yarn build:site` 產生 `.site`，由 [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) 提供（GitHub Actions `tung-sic-deploy`，手動執行）。轉換完成前，網站仍由 [Vercel](https://vercel.com) 提供。`/upload` 只供本機 `yarn dev` 使用。
 
 
 ## 如何執行

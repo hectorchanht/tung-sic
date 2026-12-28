@@ -16,7 +16,7 @@ project bootstrapped with [Next.js](https://nextjs.org/) which is a React Framew
 
 [nanoid](https://github.com/ai/nanoid) as unique id generator
 
-deploy on [Vercel](https://vercel.com)
+deploy: `yarn build:site` writes `.site`, served by [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) (GitHub Actions `tung-sic-deploy`, run by hand). Until the switch the site is still served by [Vercel](https://vercel.com). `/upload` is for local `yarn dev` only.
 
 
 ## How to run

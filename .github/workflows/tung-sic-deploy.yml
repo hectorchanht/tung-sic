@@ -1,0 +1,48 @@
+name: tung-sic-deploy
+# Every push: tests, static build, Worker bundle check. Deploying is manual (Run workflow) and needs
+# CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID as secrets of this repo.
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tung-sic-deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      WRANGLER: wrangler@4.177.0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: yarn
+      - run: yarn install --frozen-lockfile
+      - run: yarn test
+      - run: yarn build:site
+      - run: npx -y "$WRANGLER" deploy --dry-run
+      - name: Deploy
+        if: github.event_name == 'workflow_dispatch'
+        shell: bash
+        run: npx -y "$WRANGLER" deploy 2>&1 | tee deploy.log
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Live check
+        if: github.event_name == 'workflow_dispatch'
+        shell: bash
+        run: |
+          url=$(grep -oE 'https://tung-sic\.[a-z0-9-]+\.workers\.dev' deploy.log | head -1)
+          [ -n "$url" ] || { echo "::error::no workers.dev URL in the deploy output"; exit 1; }
+          for path in / /zh /history /zh/history; do
+            curl -sSf --retry 6 --retry-delay 10 --retry-all-errors "$url$path" | grep -q 'tung-sic | music sharing' \
+              || { echo "::error::$url$path does not show the site"; exit 1; }
+            echo "$url$path OK"
+          done
